@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>People’s Voice News | The People. The Truth. The Voice.</title>
+<meta name="description" content="People’s Voice News brings independent Kenyan news, politics, business, sports, and civic updates." />
+<meta name="theme-color" content="#b30000" />
+<link rel="canonical" href="https://www.peoplesvoicenews.co.ke/" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsMediaOrganization",
+  "name": "People’s Voice News",
+  "url": "https://www.peoplesvoicenews.co.ke"
+}
+</script>
+<style>
+:root{--red:#b30000;--dark:#111;--light:#f4f4f4}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--light)}
+header{background:var(--red);color:#fff;padding:20px;text-align:center}
+nav{background:var(--dark);text-align:center}
+nav a{color:#fff;padding:12px;display:inline-block;text-decoration:none}
+nav a:hover{background:var(--red)}
+.container{max-width:1000px;margin:auto;background:#fff;padding:20px}
+.news{border-bottom:1px solid #ddd;padding:15px 0}
+footer{background:#111;color:#fff;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>People’s Voice News</h1>
+<p>The People. The Truth. The Voice.</p>
+</header>
+<nav>
+<a href="#">Home</a>
+<a href="#">Politics</a>
+<a href="#">Business</a>
+<a href="#">Sports</a>
+</nav>
+<div class="container" id="articles"></div>
+<footer>
+© 2026 People’s Voice News
+</footer>
+<script>
+fetch('/api/articles')
+.then(r=>r.json())
+.then(data=>{
+ const box=document.getElementById('articles');
+ data.forEach(a=>{
+  box.innerHTML+=`<div class="news"><h2>${a.title}</h2><p>${a.content}</p></div>`;
+ });
+});
+</script>
+</body>
+</html>
